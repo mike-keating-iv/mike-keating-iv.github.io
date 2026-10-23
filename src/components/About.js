@@ -105,7 +105,7 @@ const About = () => {
       <div className="about-content">
         <div className="intro-text">
           <p>
-           Hi! I'm Mike, an engineer at BD with a background in Polymer and Color Chemistry (BS) and Industrial Engineering (MS) from NC State. I’m passionate about figuring out how things work—from material characterization to coding and automation. Outside of work, I love exploring Durham’s food scene, catching Bulls games and DPAC shows, collecting vinyl, and playing Magic: The Gathering. 
+           Hi! I'm Mike, a product developer at Reju, where I collaborate with textile industry partners to develop yarn spinning processes and products using circular rPET. I have a background in Polymer and Color Chemistry (BS) and Industrial Engineering (MS) from NC State. I’m passionate about figuring out how things work—from material characterization to coding and automation. Outside of work, I love exploring Durham’s food scene, catching Bulls games and DPAC shows, collecting vinyl, and playing Magic: The Gathering. 
           </p>
         </div>
 
