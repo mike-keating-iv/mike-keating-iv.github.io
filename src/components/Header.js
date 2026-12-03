@@ -17,7 +17,7 @@ const Header = () => {
           />
           <div className="profile-info">
             <h1 className="name">Mike Keating</h1>
-            <p className="tagline">Interdisciplinary Engineer | Lab Automation | Materials Characterization</p>
+            <p className="tagline">Interdisciplinary Engineer | Python Applications | Data Systems | AI-Assisted Workflows</p>
             <p className="location">Durham, NC</p>
             <div className="tagline-contacts">
               <a 

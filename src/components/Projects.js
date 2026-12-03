@@ -12,10 +12,10 @@ const Projects = () => {
     },
     {
         title: "Polymer Classification",
-        description: "Machine learning model for classifying polymers based on their mechanical properties",
+        description: "Supervised machine-learning pipeline that classifies polymer types from mechanical-test data, comparing k-nearest neighbors, logistic regression, and XGBoost. Cross-validation and hyperparameter tuning reached 97% accuracy across eight polymer subclasses.",
         liveLink: "https://colab.research.google.com/github/mike-keating-iv/ml-polymer-classification/blob/main/polymers_classifier.ipynb",
         githubLink: "https://github.com/mike-keating-iv/ml-polymer-classification",
-        tech: ["Python", "XGBoost", "Scikit-learn", "Materials Science", "Hyperparameter Tuning", "Model Validation"]
+        tech: ["Python", "XGBoost", "Scikit-learn", "k-NN", "Logistic Regression", "Materials Science", "Hyperparameter Tuning", "Model Validation"]
     },
     {
         title: "Diabetes Prediction API",

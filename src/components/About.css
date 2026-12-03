@@ -14,7 +14,7 @@
   font-size: 15px;
   line-height: 1.7;
   color: #34495e;
-  text-align: justify;
+  text-align: left;
 }
 
 .intro-text strong {
@@ -65,7 +65,7 @@
   line-height: 1.7;
   color: #34495e;
   font-size: 14px;
-  text-align: justify;
+  text-align: left;
   font-family: 'Times New Roman', 'Liberation Serif', serif;
 }
 
@@ -190,6 +190,8 @@
 .icon-wrapper:nth-child(5) { animation-delay: 1.0s; }
 .icon-wrapper:nth-child(6) { animation-delay: 1.2s; }
 .icon-wrapper:nth-child(7) { animation-delay: 1.4s; }
+.icon-wrapper:nth-child(8) { animation-delay: 1.6s; }
+.icon-wrapper:nth-child(9) { animation-delay: 1.8s; }
 
 .software-icon {
   width: 36px;
@@ -304,6 +306,26 @@
   background: #2496ed;
   border-radius: 1px;
   animation: stackBuilding 3s infinite ease-in-out;
+}
+
+/* GitHub Copilot - Thinking pulse */
+.copilot-assisting {
+  animation: copilotThink 2.4s infinite ease-in-out;
+}
+
+@keyframes copilotThink {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(155, 89, 182, 0)); }
+  50% { transform: scale(1.08); filter: drop-shadow(0 0 6px rgba(155, 89, 182, 0.6)); }
+}
+
+/* Claude - Slow spark rotation */
+.claude-assisting {
+  animation: claudeSpark 6s infinite ease-in-out;
+}
+
+@keyframes claudeSpark {
+  0%, 100% { transform: rotate(0deg) scale(1); filter: drop-shadow(0 0 0 rgba(217, 119, 87, 0)); }
+  50% { transform: rotate(45deg) scale(1.06); filter: drop-shadow(0 0 6px rgba(217, 119, 87, 0.6)); }
 }
 
 /* React - Component Assembly */
@@ -739,7 +761,7 @@
 }
 
 /* Pause software icon specific animations until triggered */
-.python-processing, .r-analyzing, .matlab-computing, .sql-querying, .git-syncing, .docker-deploying, .react-building {
+.python-processing, .r-analyzing, .matlab-computing, .sql-querying, .git-syncing, .docker-deploying, .react-building, .copilot-assisting, .claude-assisting {
   animation-play-state: paused;
 }
 
@@ -749,7 +771,9 @@
 .software-icons.animate-in .sql-querying,
 .software-icons.animate-in .git-syncing,
 .software-icons.animate-in .docker-deploying,
-.software-icons.animate-in .react-building {
+.software-icons.animate-in .react-building,
+.software-icons.animate-in .copilot-assisting,
+.software-icons.animate-in .claude-assisting {
   animation-play-state: running;
 }
 
@@ -1101,3 +1125,35 @@
     transform: scale(1);
   }
 }
+
+/* Disciplines strip */
+.disciplines {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-top: 2rem;
+}
+
+.discipline-card {
+  background: rgba(248, 249, 250, 0.8);
+  border: 1px solid #bdc3c7;
+  border-top: 3px solid var(--discipline-color, #34495e);
+  border-radius: 2px;
+  padding: 14px 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  font-family: 'Times New Roman', 'Liberation Serif', serif;
+}
+
+.discipline-card h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  color: #2c3e50;
+}
+
+.discipline-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #34495e;
+}
+

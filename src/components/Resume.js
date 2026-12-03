@@ -1,90 +1,87 @@
 import React, { useState } from 'react';
 import './Resume.css';
 
+const RESUME = {
+  title: 'Resume',
+  description: 'Python applications, data systems, and AI-assisted workflows for engineering and business teams',
+  filename: 'Resume_Keating.pdf',
+  highlights: [
+    'Python & SQL',
+    'Lab Data Platforms',
+    'Material Traceability',
+    'AI & Agentic Tooling',
+    'Statistics & DOE',
+    'Materials Testing'
+  ]
+};
+
+const CAREER = [
+  {
+    role: 'Product Developer (Lab Digitization & Traceability)',
+    org: 'Reju',
+    dates: 'Feb 2026 – Present',
+    summary:
+      'Built a Python/SQLite lab data platform, material traceability from feedstock to finished yarn, and Power BI workflows used by multiple teams.',
+    disciplines: ['Software', 'Data Systems', 'AI Workflows', 'Polymer Process']
+  },
+  {
+    role: 'Engineer II – Digital Engineering, Simulation & Testing',
+    org: 'Becton Dickinson',
+    dates: 'Apr 2024 – Jan 2026',
+    summary:
+      'Redesigned a materials data management system in Ansys Granta MI and automated test-data ingestion and analysis in Python and MATLAB.',
+    disciplines: ['Materials Testing', 'Data Systems', 'Statistics', 'Software']
+  },
+  {
+    role: 'Research Specialist – Process Development',
+    org: 'The Nonwovens Institute',
+    dates: 'Aug 2022 – Apr 2024',
+    summary:
+      'Ran a pilot-scale lab for elastomeric filament spinning, extrusion, and testing, and built an ETL workflow for lab data.',
+    disciplines: ['Polymer Process', 'Materials Testing', 'Data Systems']
+  },
+  {
+    role: 'M.S. Industrial Engineering · B.S. Polymer & Color Chemistry',
+    org: 'NC State University',
+    dates: '2022 · 2025',
+    summary:
+      'Machine learning, statistical modeling, simulation, and production systems on top of an ACS-certified chemistry degree.',
+    disciplines: ['Chemistry', 'Statistics', 'Machine Learning']
+  }
+];
+
 const Resume = () => {
-  const [selectedResume, setSelectedResume] = useState('textiles');
   const [isViewing, setIsViewing] = useState(false);
-
-  const resumes = {
-    textiles: {
-      title: 'Materials and Process',
-      description: 'Materials Characterization & Process Development',
-      filename: 'CV_Materials_Keating.pdf',
-      icon: '[MAT]',
-      highlights: ['Polymer Engineering', 'Material Testing', 'Color Chemistry', 'Process Development'],
-      color: '#ffff00'
-    },
-    software: {
-      title: 'Software and Data Science',
-      description: 'Python, Data Science, ML & Automation',
-      filename: 'CV_Software_Keating.pdf',
-      icon: '[SW]',
-      highlights: ['Python & MATLAB', 'Machine Learning', 'Data Analysis', 'Lab Automation'],
-      color: '#00ff41'
-    }
-
-  };
-
-  const handleResumeChange = (type) => {
-    setSelectedResume(type);
-    setIsViewing(false);
-  };
-
-  const handleView = () => {
-    setIsViewing(true);
-  };
+  const pdfPath = `/resumes/${RESUME.filename}`;
 
   const handleDownload = () => {
     const link = document.createElement('a');
-    link.href = `/resumes/${resumes[selectedResume].filename}`;
-    link.download = resumes[selectedResume].filename;
+    link.href = pdfPath;
+    link.download = RESUME.filename;
     link.click();
   };
 
   return (
     <section className="section resume-section">
-      <h2>Resumes</h2>
-      
-      {/* Resume Type Selector */}
-      <div className="resume-selector">
-        {Object.keys(resumes).map((type) => (
-          <button
-            key={type}
-            className={`resume-tab ${selectedResume === type ? 'active' : ''}`}
-            onClick={() => handleResumeChange(type)}
-            style={{
-              '--accent-color': resumes[type].color
-            }}
-          >
-            <span className="tab-icon">{resumes[type].icon}</span>
-            <div className="tab-content">
-              <span className="tab-title">{resumes[type].title}</span>
-              <span className="tab-description">{resumes[type].description}</span>
-            </div>
-          </button>
-        ))}
-      </div>
+      <h2>Resume</h2>
 
-      {/* Resume Preview/Actions */}
       <div className="resume-container">
-        <div className="resume-preview" style={{ '--accent-color': resumes[selectedResume].color }}>
-          
-          {/* Resume Info Panel */}
+        <div className="resume-preview">
           <div className="resume-info">
             <div className="resume-header">
-              <span className="resume-icon">{resumes[selectedResume].icon}</span>
+              <span className="resume-icon">[CV]</span>
               <div>
-                <h3>{resumes[selectedResume].title} Resume</h3>
-                <p>{resumes[selectedResume].description}</p>
+                <h3>Mike Keating</h3>
+                <p>{RESUME.description}</p>
               </div>
             </div>
-            
+
             <div className="resume-highlights">
               <h4>Key Focus Areas:</h4>
               <div className="highlights-grid">
-                {resumes[selectedResume].highlights.map((highlight, index) => (
-                  <span 
-                    key={index} 
+                {RESUME.highlights.map((highlight, index) => (
+                  <span
+                    key={highlight}
                     className="highlight-tag"
                     style={{ animationDelay: `${index * 0.1}s` }}
                   >
@@ -95,57 +92,51 @@ const Resume = () => {
             </div>
           </div>
 
-          {/* Resume Actions */}
           <div className="resume-actions">
-            <button 
-              className="action-btn view-btn"
-              onClick={handleView}
-              style={{ '--accent-color': resumes[selectedResume].color }}
-            >
+            <button className="action-btn view-btn" onClick={() => setIsViewing(true)}>
               View
+            </button>
+            <button className="action-btn download-btn" onClick={handleDownload}>
+              Download PDF
             </button>
           </div>
         </div>
 
-        {/* PDF Viewer Modal */}
+        <div className="career-path">
+          <h3>Career Path</h3>
+          <ol className="career-timeline">
+            {CAREER.map((entry) => (
+              <li key={entry.role} className="career-entry">
+                <div className="career-heading">
+                  <span className="career-role">{entry.role}</span>
+                  <span className="career-dates">{entry.dates}</span>
+                </div>
+                <div className="career-org">{entry.org}</div>
+                <p className="career-summary">{entry.summary}</p>
+                <div className="career-disciplines">
+                  {entry.disciplines.map((d) => (
+                    <span key={d} className="discipline-chip">{d}</span>
+                  ))}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
         {isViewing && (
           <div className="pdf-modal" onClick={() => setIsViewing(false)}>
-            <div className="pdf-container" onClick={e => e.stopPropagation()}>
+            <div className="pdf-container" onClick={(e) => e.stopPropagation()}>
               <div className="pdf-header">
-                <h3>{resumes[selectedResume].title} Resume</h3>
-                <button 
-                  className="close-btn"
-                  onClick={() => setIsViewing(false)}
-                >
+                <h3>Resume</h3>
+                <button className="close-btn" onClick={() => setIsViewing(false)}>
                   CLOSE
                 </button>
               </div>
               <div className="pdf-viewer">
-                <iframe
-                  src={`/resumes/${resumes[selectedResume].filename}`}
-                  width="100%"
-                  height="100%"
-                  title={`${resumes[selectedResume].title} Resume`}
-                  style={{ border: 'none' }}
-                >
-                  <div className="pdf-fallback">
-                    <p>Unable to display PDF. Please download to view.</p>
-                    <button 
-                      className="action-btn download-btn"
-                      onClick={handleDownload}
-                      style={{ '--accent-color': resumes[selectedResume].color }}
-                    >
-                      Download PDF
-                    </button>
-                  </div>
-                </iframe>
+                <iframe src={pdfPath} width="100%" height="100%" title="Resume" />
               </div>
               <div className="pdf-actions">
-                <button 
-                  className="action-btn download-btn"
-                  onClick={handleDownload}
-                  style={{ '--accent-color': resumes[selectedResume].color }}
-                >
+                <button className="action-btn download-btn" onClick={handleDownload}>
                   <span className="btn-icon">GET</span>
                   Download PDF
                 </button>

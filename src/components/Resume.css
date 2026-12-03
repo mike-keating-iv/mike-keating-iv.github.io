@@ -445,3 +445,89 @@
     text-align: center;
   }
 }
+/* Career Path Timeline */
+.career-path {
+  margin-top: 2.5rem;
+  font-family: 'Times New Roman', 'Liberation Serif', serif;
+  color: #2c3e50;
+}
+
+.career-path h3 {
+  font-size: 16px;
+  font-weight: bold;
+  border-bottom: 1px solid #95a5a6;
+  padding-bottom: 6px;
+  margin-bottom: 1rem;
+}
+
+.career-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 18px;
+  border-left: 2px solid #bdc3c7;
+}
+
+.career-entry {
+  position: relative;
+  padding: 0 0 1.5rem 16px;
+}
+
+.career-entry::before {
+  content: '';
+  position: absolute;
+  left: -25px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #34495e;
+  border: 2px solid #ecf0f1;
+}
+
+.career-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 12px;
+}
+
+.career-role {
+  font-weight: bold;
+  font-size: 15px;
+}
+
+.career-dates,
+.career-org {
+  font-size: 12px;
+  color: #7f8c8d;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+}
+
+.career-org {
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.career-summary {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 6px 0 8px;
+  color: #34495e;
+}
+
+.career-disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.discipline-chip {
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  padding: 3px 8px;
+  border: 1px solid #95a5a6;
+  border-radius: 2px;
+  background: #ecf0f1;
+}

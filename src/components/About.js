@@ -53,49 +53,86 @@ const About = () => {
     };
   }, []);
 
-  const skills = [
+  const disciplines = [
     {
-      name: 'Mechanical Engineering',
-      modules: ['Instron Test Development', 'ASTM Standards', 'Basic CAD', 'Finite Element Analysis']
+      name: 'Polymer & Color Chemistry',
+      color: '#e74c3c',
+      text: 'ACS-certified chemistry foundation in polymers, dyeing, and color science.'
     },
     {
-      name: 'Data Wrangling & Analysis',
+      name: 'Process Development',
+      color: '#f39c12',
+      text: 'Pilot-scale fiber spinning, extrusion, and winding, plus feedstock-to-yarn traceability for recycled polyester.'
+    },
+    {
+      name: 'Materials Testing',
+      color: '#f1c40f',
+      text: 'Instron test programs, stress-strain analysis, and materials data for everything from textiles to biomedical devices, and the intermediates in between.'
+    },
+    {
+      name: 'Industrial Engineering & Statistics',
+      color: '#2ecc71',
+      text: 'Design of experiments, ANOVA, regression, simulation, and production-systems thinking.'
+    },
+    {
+      name: 'Software & Data Systems',
+      color: '#3498db',
+      text: 'Python applications, SQL databases, ETL pipelines, and dashboards that turn scattered test data into decisions.'
+    },
+    {
+      name: 'AI-Assisted Workflows',
+      color: '#9b59b6',
+      text: 'Copilot multi-agent development, MCP integrations with Fabric and Power BI, and local-model document extraction.'
+    }
+  ];
+
+  const skills = [
+    {
+      name: 'AI & Agentic Tooling',
       modules: [
-        'pandas (Python)', 'numpy (Python)', 'dplyr (R)', 'tidyr (R)', 
-        'Data Tables (MATLAB)', 'openpyxl (Python)', 'scipy (Python)'
+        'GitHub Copilot', 'Multi-Agent Workflows', 'MCP Integrations',
+        'Microsoft Fabric Semantic Models', 'Power BI MCP', 'Local Models & RAG'
       ]
     },
     {
-      name: 'Data Visualization',
+      name: 'Programming & Application Development',
       modules: [
-        'matplotlib (Python)', 'seaborn (Python)', 'plotly (Python)', 
-        'ggplot2 (R)', 'MATLAB Plots', 'Interactive Dashboards'
+        'Python', 'JavaScript / Node.js', 'SQL', 'PySide6 (Python GUIs)',
+        'R', 'MATLAB', 'React', 'Google Apps Script', 'Git'
+      ]
+    },
+    {
+      name: 'Data Systems & ETL',
+      modules: [
+        'SQLite', 'Microsoft SQL Server', 'Ansys Granta MI', 'ETL Pipelines',
+        'Data Validation', 'PDF/Excel Parsing (pdfplumber, openpyxl)', 'Pint Unit Handling',
+        'SharePoint', 'Power Automate'
       ]
     },
     {
       name: 'Machine Learning & Statistics',
       modules: [
-        'sklearn (Python)', 'tensorflow (Python)', 'XGBoost (Python)',
-        'Kornucopia ML (MATLAB)', 'Statistical Modeling (R)', 'scipy.stats (Python)'
+        'PyTorch', 'scikit-learn', 'XGBoost', 'Regression', 'ANOVA',
+        'Design of Experiments', 'Model Evaluation', 'Minitab', 'Statistical Modeling (R)'
       ]
     },
     {
-      name: 'Automation & APIs',
+      name: 'Data Wrangling & Visualization',
       modules: [
-        'File Operations (Python)', 'Microsoft Graph API (Python)', 'REST APIs (R)', 
-        'GUI Development (Python/MATLAB)', 'Task Scheduling', 'Web Scraping (Python)'
+        'pandas', 'NumPy', 'Plotly (incl. Sankey)', 'Power BI', 'matplotlib',
+        'seaborn', 'ggplot2 (R)', 'dplyr / tidyr (R)', 'Interactive Dashboards'
       ]
     },
     {
-      name: 'Web Development',
+      name: 'Materials & Mechanical Testing',
       modules: [
-        'shiny (R)', 'plumber (R)', 'React (JavaScript)', 
-        'Docker Containers', 'GitHub Pages', 'Interactive Apps'
+        'Instron Test Development', 'ASTM Standards', 'Stress-Strain Analysis',
+        'Material Traceability', 'Pilot-Scale Fiber Spinning & Extrusion', 'Finite Element Analysis'
       ]
     },
     {
-      name: 'Database & Engineering Software',
-      modules: ['Database Design', 'Microsoft SQL Server', 'Ansys Granta MI', 'Datacolor', 'Git Version Control']
+      name: 'Web & Deployment',
+      modules: ['shiny (R)', 'plumber (R)', 'REST APIs', 'Docker Containers', 'GitHub Pages']
     }
   ];
 
@@ -105,8 +142,17 @@ const About = () => {
       <div className="about-content">
         <div className="intro-text">
           <p>
-           Hi! I'm Mike, a product developer at Reju, where I collaborate with textile industry partners to develop yarn spinning processes and products using circular rPET. I have a background in Polymer and Color Chemistry (BS) and Industrial Engineering (MS) from NC State. I’m passionate about figuring out how things work—from material characterization to coding and automation. Outside of work, I love exploring Durham’s food scene, catching Bulls games and DPAC shows, collecting vinyl, and playing Magic: The Gathering. 
+           Hi! I'm Mike, an interdisciplinary engineer and self-taught software developer. I'm currently a product developer at Reju, focused on lab digitization and material traceability: I build Python applications, data systems, and AI-assisted workflows that help lab, process, and product teams turn scattered test data into decisions. I have a background in Polymer and Color Chemistry (BS) and Industrial Engineering (MS) from NC State. I'm passionate about figuring out how things work, from material characterization to coding and automation. Outside of work, I love exploring Durham's food scene, catching Bulls games and DPAC shows, collecting vinyl, and playing Magic: The Gathering.
           </p>
+        </div>
+
+        <div className="disciplines">
+          {disciplines.map((d) => (
+            <div key={d.name} className="discipline-card" style={{ '--discipline-color': d.color }}>
+              <h4>{d.name}</h4>
+              <p>{d.text}</p>
+            </div>
+          ))}
         </div>
 
         <div className="expertise-areas">
@@ -272,8 +318,9 @@ const About = () => {
             <h3>Software & Data Science</h3>
             <p>
               Since my first data science elective in college, I've looked for ways to apply coding to help solve real-world problems.
-              I enjoy automating repetitve tasks and building simple, effective GUIs to distribute tools across teams.
-              I leverage Python, MATLAB, and Kornucopia ML to improve mechanical testing workflows and deliver insights from a variety of tests, including tensile, compression, and bending.
+              I enjoy automating repetitive tasks and building simple, effective GUIs to distribute tools across teams.
+              Recently, I've architected a Python/SQLite laboratory data platform that consolidates thousands of test results from PDFs and spreadsheets,
+              built Power BI traceability workflows used by multiple teams, and used GitHub Copilot multi-agent and MCP workflows to speed up development.
             </p>
             
             {/* Software Icons - Animated for Engineering Workflows */}
@@ -282,9 +329,11 @@ const About = () => {
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" className="software-icon python-processing" />
                 <div className="processing-indicator"></div>
               </div>
-              <div className="icon-wrapper" title="Statistical Analysis & Visualization">
-                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" alt="R" className="software-icon r-analyzing" />
-                <div className="data-flow"></div>
+              <div className="icon-wrapper" title="AI-Assisted Development & Multi-Agent Workflows">
+                <img src="/icons/githubcopilot.svg" alt="GitHub Copilot" className="software-icon copilot-assisting" />
+              </div>
+              <div className="icon-wrapper" title="Agentic Coding & AI-Assisted Analysis">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/claude/claude-original.svg" alt="Claude" className="software-icon claude-assisting" />
               </div>
               <div className="icon-wrapper" title="Engineering Simulations & GUI Tools">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/matlab/matlab-original.svg" alt="MATLAB" className="software-icon matlab-computing" />
@@ -305,6 +354,10 @@ const About = () => {
               <div className="icon-wrapper" title="Interactive Engineering Dashboards">
                 <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React" className="software-icon react-building" />
                 <div className="component-assembly"></div>
+              </div>
+              <div className="icon-wrapper" title="Statistical Analysis & Visualization">
+                <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/r/r-original.svg" alt="R" className="software-icon r-analyzing" />
+                <div className="data-flow"></div>
               </div>
             </div>
             

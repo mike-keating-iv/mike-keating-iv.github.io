@@ -1,1 +1,4 @@
 node_modules
+
+# Resume sources (kept in mike-keating-iv-resume repo)
+*.tex
