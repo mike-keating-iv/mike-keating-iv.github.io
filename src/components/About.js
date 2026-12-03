@@ -3,16 +3,14 @@ import './About.css';
 import './Skills.css';
 
 const About = () => {
-  const [expandedSkill, setExpandedSkill] = useState(null);
+  const [expanded, setExpanded] = useState(null);
   const [animationTriggers, setAnimationTriggers] = useState({
     materialsViz: false,
-    softwareIcons: false,
-    skillsSection: false
+    softwareIcons: false
   });
   
   const materialsRef = useRef(null);
   const softwareRef = useRef(null);
-  const skillsRef = useRef(null);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -24,8 +22,6 @@ const About = () => {
               setAnimationTriggers(prev => ({ ...prev, materialsViz: true }));
             } else if (target === softwareRef.current) {
               setAnimationTriggers(prev => ({ ...prev, softwareIcons: true }));
-            } else if (target === skillsRef.current) {
-              setAnimationTriggers(prev => ({ ...prev, skillsSection: true }));
             }
           }
         });
@@ -39,17 +35,14 @@ const About = () => {
     // Store current ref values
     const materialsElement = materialsRef.current;
     const softwareElement = softwareRef.current;
-    const skillsElement = skillsRef.current;
 
     // Observe elements when they're available
     if (materialsElement) observer.observe(materialsElement);
     if (softwareElement) observer.observe(softwareElement);
-    if (skillsElement) observer.observe(skillsElement);
 
     return () => {
       if (materialsElement) observer.unobserve(materialsElement);
       if (softwareElement) observer.unobserve(softwareElement);
-      if (skillsElement) observer.unobserve(skillsElement);
     };
   }, []);
 
@@ -57,82 +50,43 @@ const About = () => {
     {
       name: 'Polymer & Color Chemistry',
       color: '#e74c3c',
-      text: 'ACS-certified chemistry foundation in polymers, dyeing, and color science.'
+      degree: 'B.S., NC State University',
+      text: 'ACS-certified chemistry foundation in polymers, dyeing, and color science.',
+      tools: ['Polymer Structure & Properties', 'Dyeing & Color Science', 'Datacolor', 'Depolymerization & Repolymerization']
     },
     {
       name: 'Process Development',
       color: '#f39c12',
-      text: 'Pilot-scale fiber spinning, extrusion, and winding, plus feedstock-to-yarn traceability for recycled polyester.'
+      text: 'Pilot-scale fiber spinning, extrusion, and winding, plus feedstock-to-yarn traceability for recycled polyester.',
+      tools: ['Elastomeric Filament Spinning', 'Extrusion', 'Winding', 'Pilot-Plant MES Data', 'AVEVA PI Vision & Historian Data', 'Material Traceability']
     },
     {
       name: 'Materials Testing',
       color: '#f1c40f',
-      text: 'Instron test programs, stress-strain analysis, and materials data for everything from textiles to biomedical devices, and the intermediates in between.'
+      text: 'Instron test programs, stress-strain analysis, and materials data for everything from textiles to biomedical devices, and the intermediates in between.',
+      tools: ['Instron Test Development', 'ASTM Standards', 'Stress-Strain Analysis', 'Ansys Granta MI', 'Finite Element Analysis']
     },
     {
       name: 'Industrial Engineering & Statistics',
       color: '#2ecc71',
-      text: 'Design of experiments, ANOVA, regression, simulation, and production-systems thinking.'
+      degree: 'Master of Industrial Engineering, NC State University',
+      text: 'Design of experiments, ANOVA, regression, simulation, machine learning, and production-systems thinking.',
+      tools: ['Design of Experiments', 'ANOVA', 'Regression', 'Minitab', 'Simulation Modeling', 'scikit-learn', 'PyTorch', 'XGBoost', 'Model Evaluation']
     },
     {
       name: 'Software & Data Systems',
       color: '#3498db',
-      text: 'Python applications, SQL databases, ETL pipelines, and dashboards that turn scattered test data into decisions.'
+      text: 'Python applications, SQL databases, ETL pipelines, and dashboards that turn scattered test data into decisions.',
+      tools: [
+        'Python', 'SQL', 'SQLite', 'SQL Server', 'PySide6', 'JavaScript / Node.js', 'R', 'MATLAB',
+        'pandas & NumPy', 'Plotly', 'Power BI', 'Power Automate', 'SharePoint', 'R Shiny', 'React', 'Docker', 'Git'
+      ]
     },
     {
       name: 'AI-Assisted Workflows',
       color: '#9b59b6',
-      text: 'Copilot multi-agent development, MCP integrations with Fabric and Power BI, and local-model document extraction.'
-    }
-  ];
-
-  const skills = [
-    {
-      name: 'AI & Agentic Tooling',
-      modules: [
-        'GitHub Copilot', 'Multi-Agent Workflows', 'MCP Integrations',
-        'Microsoft Fabric Semantic Models', 'Power BI MCP', 'Local Models & RAG'
-      ]
-    },
-    {
-      name: 'Programming & Application Development',
-      modules: [
-        'Python', 'JavaScript / Node.js', 'SQL', 'PySide6 (Python GUIs)',
-        'R', 'MATLAB', 'React', 'Google Apps Script', 'Git'
-      ]
-    },
-    {
-      name: 'Data Systems & ETL',
-      modules: [
-        'SQLite', 'Microsoft SQL Server', 'Ansys Granta MI', 'ETL Pipelines',
-        'Data Validation', 'PDF/Excel Parsing (pdfplumber, openpyxl)', 'Pint Unit Handling',
-        'SharePoint', 'Power Automate'
-      ]
-    },
-    {
-      name: 'Machine Learning & Statistics',
-      modules: [
-        'PyTorch', 'scikit-learn', 'XGBoost', 'Regression', 'ANOVA',
-        'Design of Experiments', 'Model Evaluation', 'Minitab', 'Statistical Modeling (R)'
-      ]
-    },
-    {
-      name: 'Data Wrangling & Visualization',
-      modules: [
-        'pandas', 'NumPy', 'Plotly (incl. Sankey)', 'Power BI', 'matplotlib',
-        'seaborn', 'ggplot2 (R)', 'dplyr / tidyr (R)', 'Interactive Dashboards'
-      ]
-    },
-    {
-      name: 'Materials & Mechanical Testing',
-      modules: [
-        'Instron Test Development', 'ASTM Standards', 'Stress-Strain Analysis',
-        'Material Traceability', 'Pilot-Scale Fiber Spinning & Extrusion', 'Finite Element Analysis'
-      ]
-    },
-    {
-      name: 'Web & Deployment',
-      modules: ['shiny (R)', 'plumber (R)', 'REST APIs', 'Docker Containers', 'GitHub Pages']
+      text: 'Copilot multi-agent development, MCP integrations with Fabric and Power BI, and local-model document extraction.',
+      tools: ['GitHub Copilot', 'Claude', 'Multi-Agent Workflows', 'MCP Integrations', 'Microsoft Fabric Semantic Models', 'Local Models & RAG', 'pdfplumber']
     }
   ];
 
@@ -147,12 +101,41 @@ const About = () => {
         </div>
 
         <div className="disciplines">
-          {disciplines.map((d) => (
-            <div key={d.name} className="discipline-card" style={{ '--discipline-color': d.color }}>
-              <h4>{d.name}</h4>
-              <p>{d.text}</p>
-            </div>
-          ))}
+          {disciplines.map((d) => {
+            const isOpen = expanded === d.name;
+            const toolsId = `tools-${d.name.replace(/[^a-z]+/gi, '-').toLowerCase()}`;
+            return (
+              <div key={d.name} className={`discipline-card ${isOpen ? 'open' : ''}`} style={{ '--discipline-color': d.color }}>
+                <h4>{d.name}</h4>
+                {d.degree && (
+                  <div className="discipline-degree">
+                    <img src="/icons/ncsu-logo.svg" alt="NC State" className="ncsu-logo" />
+                    <span>{d.degree}</span>
+                  </div>
+                )}
+                <p>{d.text}</p>
+                <button
+                  type="button"
+                  className="discipline-toggle"
+                  aria-expanded={isOpen}
+                  aria-controls={toolsId}
+                  onClick={() => setExpanded(isOpen ? null : d.name)}
+                >
+                  <span>Tools & skills ({d.tools.length})</span>
+                  <span className="expand-indicator" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                </button>
+                {isOpen && (
+                  <div className="modules-grid discipline-tools" id={toolsId}>
+                    {d.tools.map((tool, i) => (
+                      <span key={tool} className="module-tag" style={{ animationDelay: `${i * 0.04}s` }}>
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            );
+          })}
         </div>
 
         <div className="expertise-areas">
@@ -450,48 +433,6 @@ const About = () => {
                 </div>
               </div>
             </div>
-          </div>
-        </div>
-
-
-
-        <div className={`skills-section ${animationTriggers.skillsSection ? 'animate-in' : ''}`} ref={skillsRef}>
-          <h3>Technical Skills</h3>
-          <div className="skills">
-            {skills.map((skill, index) => (
-              <div
-                key={skill.name}
-                className={`skill-card ${expandedSkill === skill.name ? 'expanded' : ''}`}
-                style={{ animationDelay: `${index * 0.1}s` }}
-                onClick={() => setExpandedSkill(expandedSkill === skill.name ? null : skill.name)}
-              >
-                <div className="skill-header">
-                  <span className="skill-name">{skill.name}</span>
-                  {skill.modules.length > 0 && (
-                    <span className="expand-indicator">
-                      {expandedSkill === skill.name ? '−' : '+'}
-                    </span>
-                  )}
-                </div>
-
-                {expandedSkill === skill.name && skill.modules.length > 0 && (
-                  <div className="skill-details">
-                    <div className="details-header">Tools and Skills:</div>
-                    <div className="modules-grid">
-                      {skill.modules.map((module, moduleIndex) => (
-                        <span
-                          key={module}
-                          className="module-tag"
-                          style={{ animationDelay: `${moduleIndex * 0.05}s` }}
-                        >
-                          {module}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            ))}
           </div>
         </div>
       </div>

@@ -1,8 +1,17 @@
 import React from 'react';
 import './Projects.css';
+import TraceabilitySankey from './TraceabilitySankey';
 
 const Projects = () => {
   const projects = [
+    {
+      title: "Lab Data & Material Traceability Platform",
+      description: "A Python/SQLite laboratory data platform at Reju that consolidated 2,280+ test results across 8 labs and 101 result types from 175 PDF and Excel source documents, with a LIMS-style interface for parsing and unit standardization. Built on top of it: a traceability workflow that follows feedstock through depolymerization, repolymerization, and yarn production, with Sankey views to reconcile mass balances and Power BI reporting used by multiple teams.",
+      visual: <TraceabilitySankey />,
+      note: "Proprietary work. The diagram uses illustrative data.",
+      tech: ["Python", "SQLite", "Pint", "Plotly", "Power BI", "GitHub Copilot", "MCP"],
+      featured: true
+    },
     {
       title: "Recreation Finder",
       description: "R Shiny web application for finding public recreational activities and locations in the United States",
@@ -38,9 +47,12 @@ const Projects = () => {
       <h2>Projects</h2>
       <div className="projects-grid">
         {projects.map((project, index) => (
-          <div key={project.title} className="project-card">
+          <div key={project.title} className={`project-card ${project.featured ? 'featured' : ''}`}>
+            {project.featured && <span className="featured-badge">Current Work</span>}
             <h3 className="project-title">{project.title}</h3>
+            {project.visual && <div className="project-visual">{project.visual}</div>}
             <p className="project-description">{project.description}</p>
+            {project.note && <p className="project-note">{project.note}</p>}
             
             <div className="project-tech">
               {project.tech.map(tech => (
@@ -48,24 +60,30 @@ const Projects = () => {
               ))}
             </div>
             
-            <div className="project-links">
-              <a 
-                href={project.liveLink} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="project-link live-link"
-              >
-                Live Demo
-              </a>
-              <a 
-                href={project.githubLink} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="project-link github-link"
-              >
-                GitHub
-              </a>
-            </div>
+            {(project.liveLink || project.githubLink) && (
+              <div className="project-links">
+                {project.liveLink && (
+                  <a
+                    href={project.liveLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link live-link"
+                  >
+                    Live Demo
+                  </a>
+                )}
+                {project.githubLink && (
+                  <a
+                    href={project.githubLink}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-link github-link"
+                  >
+                    GitHub
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         ))}
       </div>

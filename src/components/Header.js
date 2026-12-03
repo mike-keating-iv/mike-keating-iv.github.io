@@ -20,7 +20,15 @@ const Header = () => {
             <p className="tagline">Interdisciplinary Engineer | Python Applications | Data Systems | AI-Assisted Workflows</p>
             <p className="location">Durham, NC</p>
             <div className="tagline-contacts">
-              <a 
+              <a
+                href="mailto:mike.keating4@gmail.com"
+                className="tagline-contact-link"
+                title="mike.keating4@gmail.com"
+              >
+                Email
+              </a>
+              <span className="contact-separator">•</span>
+              <a
                 href="https://www.linkedin.com/in/mike-keating-32a48a102/" 
                 target="_blank" 
                 rel="noopener noreferrer"

@@ -141,6 +141,67 @@
   }
 }
 
+/* Featured project */
+.project-card.featured {
+  grid-column: 1 / -1;
+}
+
+.featured-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 2px 8px;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: white;
+  background: #34495e;
+  border-radius: 2px;
+}
+
+.project-visual {
+  margin: 4px 0 16px;
+  padding: 12px;
+  background: #f8f9fa;
+  border: 1px solid #e5e8e8;
+  border-radius: 2px;
+  overflow-x: auto;
+}
+
+.traceability-sankey {
+  display: block;
+  width: 100%;
+  min-width: 420px;
+  height: auto;
+}
+
+.sankey-label {
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  font-size: 9px;
+  fill: #2c3e50;
+}
+
+.sankey-label.loss {
+  fill: #7f8c8d;
+  font-style: italic;
+}
+
+.sankey-link {
+  transition: fill-opacity 0.2s ease;
+}
+
+.sankey-link:hover {
+  fill-opacity: 0.5;
+}
+
+.project-note {
+  margin: -10px 0 16px;
+  font-family: 'Arial', 'Helvetica', sans-serif;
+  font-size: 11px;
+  font-style: italic;
+  color: #7f8c8d;
+}
+
 @media (max-width: 768px) {
   .projects-grid {
     grid-template-columns: 1fr;
