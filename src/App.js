@@ -175,7 +175,10 @@ function Projects() {
       <div className="card-grid card-grid-2">
         {PROJECTS.map((p) => (
           <article key={p.title} className="card project">
-            <h3>{p.title}</h3>
+            <div className="project-head">
+              <h3>{p.title}</h3>
+              {p.status && <span className="badge">{p.status}</span>}
+            </div>
             <p>{p.description}</p>
             <ul className="tags tags-small">
               {p.tech.map((t) => <li key={t}>{t}</li>)}
