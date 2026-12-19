@@ -4,7 +4,6 @@ import React from 'react';
 // All values are made up and only show the shape of the workflow.
 const NODES = [
   { id: 'textile', label: 'Textile waste', col: 0 },
-  { id: 'bottle', label: 'Bottle flake', col: 0 },
   { id: 'depoly', label: 'Depolymerization', col: 1 },
   { id: 'repoly', label: 'Repolymerization', col: 2 },
   { id: 'loss1', label: 'Process loss', col: 2, loss: true },
@@ -16,8 +15,7 @@ const NODES = [
 ];
 
 const LINKS = [
-  { from: 'textile', to: 'depoly', value: 60 },
-  { from: 'bottle', to: 'depoly', value: 40 },
+  { from: 'textile', to: 'depoly', value: 100 },
   { from: 'depoly', to: 'repoly', value: 88 },
   { from: 'depoly', to: 'loss1', value: 12 },
   { from: 'repoly', to: 'yarn', value: 84 },
