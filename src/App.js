@@ -1,41 +1,233 @@
-import React, { useState } from 'react';
-import Header from './components/Header';
-import About from './components/About';
-import Resume from './components/Resume';
-import Projects from './components/Projects';
+import React, { useEffect, useState } from 'react';
+import TraceabilitySankey from './components/TraceabilitySankey';
+import { CONTACT, STATS, STRENGTHS, EXPERIENCE, EDUCATION, PROJECTS } from './data';
 import './App.css';
 
-function App() {
-  const [activeTab, setActiveTab] = useState('STATUS');
+const NAV = [
+  { id: 'work', label: 'Work' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'contact', label: 'Contact' }
+];
 
-  const tabs = [
-    { id: 'STATUS', label: 'About', component: <About /> },
-    { id: 'PERSONNEL', label: 'Resume', component: <Resume /> },
-    { id: 'PRODUCTION', label: 'Projects', component: <Projects /> }
-  ];
+function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   return (
-    <div className="App">
-      <Header />
-      <div className="terminal-interface">
-        <div className="tab-navigation">
-          {tabs.map(tab => (
-            <button
-              key={tab.id}
-              className={`tab-button ${activeTab === tab.id ? 'active' : ''}`}
-              onClick={() => setActiveTab(tab.id)}
-            >
-              {tab.label}
-            </button>
+    <header className={`nav ${scrolled ? 'nav-scrolled' : ''}`}>
+      <div className="container nav-inner">
+        <a href="#top" className="nav-brand">Mike Keating</a>
+        <nav aria-label="Sections">
+          {NAV.map((n) => (
+            <a key={n.id} href={`#${n.id}`} className="nav-link">{n.label}</a>
+          ))}
+        </nav>
+        <a href={CONTACT.resume} className="btn btn-small" target="_blank" rel="noopener noreferrer">Resume</a>
+      </div>
+    </header>
+  );
+}
+
+function Hero() {
+  return (
+    <section className="hero" id="top">
+      <div className="container hero-inner">
+        <div className="hero-text">
+          <p className="eyebrow">Chemist · Engineer · Developer</p>
+          <h1>I turn scattered lab results into structured R&amp;D data.</h1>
+          <p className="lede">
+            I'm a polymer chemist and industrial engineer who writes software. I build Python data
+            systems that pull results out of PDFs, spreadsheets, and instrument exports, standardize
+            them, and make them traceable from raw material to finished product.
+          </p>
+          <div className="hero-actions">
+            <a href="#work" className="btn">See my work</a>
+            <a href={CONTACT.resume} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+          </div>
+          <ul className="hero-links">
+            <li><a href={`mailto:${CONTACT.email}`}>Email</a></li>
+            <li><a href={CONTACT.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            <li><a href={CONTACT.github} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li className="muted">Durham, NC</li>
+          </ul>
+        </div>
+        <img src="/keating_headshot.jpeg" alt="Mike Keating" className="hero-photo" />
+      </div>
+      <div className="container">
+        <dl className="stats">
+          {STATS.map((s) => (
+            <div key={s.label} className="stat">
+              <dt>{s.value}</dt>
+              <dd>{s.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  );
+}
+
+function Section({ id, kicker, title, children, tone }) {
+  return (
+    <section id={id} className={`section ${tone === 'alt' ? 'section-alt' : ''}`}>
+      <div className="container">
+        <p className="kicker">{kicker}</p>
+        <h2>{title}</h2>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+function FeaturedWork() {
+  return (
+    <Section id="work" kicker="Current work" title="Lab data & material traceability platform">
+      <div className="featured">
+        <div className="featured-text">
+          <p>
+            At Reju, a textile-to-textile polyester recycler, lab results lived in 175 PDFs and
+            spreadsheets across 8 labs. I built a Python/SQLite platform with a LIMS-style interface
+            that parses those documents, standardizes 101 result types and their units, and
+            consolidates 2,280+ results into one database.
+          </p>
+          <p>
+            On top of it, I built a traceability workflow that joins pilot-plant MES exports with
+            lab and production data. It follows feedstock through depolymerization,
+            repolymerization, and yarn production, reconciles each step's mass balance, and feeds
+            Power BI reports used by multiple teams and shared with brand partners.
+          </p>
+          <ul className="tags">
+            {['Python', 'SQLite', 'Pint', 'Plotly', 'Power BI', 'GitHub Copilot', 'MCP'].map((t) => (
+              <li key={t}>{t}</li>
+            ))}
+          </ul>
+        </div>
+        <figure className="featured-figure">
+          <TraceabilitySankey />
+          <figcaption>Mass balance from feedstock to end use. Illustrative data; the real work is proprietary.</figcaption>
+        </figure>
+      </div>
+    </Section>
+  );
+}
+
+function Skills() {
+  return (
+    <Section id="skills" kicker="What I bring" title="Where chemistry meets data engineering" tone="alt">
+      <div className="card-grid">
+        {STRENGTHS.map((s) => (
+          <article key={s.title} className="card">
+            <h3>{s.title}</h3>
+            <p>{s.text}</p>
+            <ul className="tags tags-small">
+              {s.tools.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Experience() {
+  return (
+    <Section id="experience" kicker="Experience" title="From the pilot plant to the database">
+      <ol className="timeline">
+        {EXPERIENCE.map((e) => (
+          <li key={e.role} className="timeline-item">
+            <div className="timeline-meta">
+              <span className="timeline-dates">{e.dates}</span>
+              <span className="timeline-org">{e.org}</span>
+            </div>
+            <div>
+              <h3>{e.role}</h3>
+              <ul className="bullets">
+                {e.bullets.map((b) => <li key={b}>{b}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+      <div className="education">
+        <img src="/icons/ncsu-logo.svg" alt="" className="edu-logo" />
+        <div>
+          {EDUCATION.map((ed) => (
+            <p key={ed.degree}>
+              <strong>{ed.degree}</strong>, {ed.school} <span className="muted">· {ed.year}</span>
+            </p>
           ))}
         </div>
-        <main className="main-content">
-          <div className="terminal-content">
-            {tabs.find(tab => tab.id === activeTab)?.component}
-          </div>
-        </main>
       </div>
-    </div>
+    </Section>
+  );
+}
+
+function Projects() {
+  return (
+    <Section id="projects" kicker="Side projects" title="Projects" tone="alt">
+      <div className="card-grid card-grid-2">
+        {PROJECTS.map((p) => (
+          <article key={p.title} className="card project">
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+            <ul className="tags tags-small">
+              {p.tech.map((t) => <li key={t}>{t}</li>)}
+            </ul>
+            <div className="project-links">
+              {p.liveLink && <a href={p.liveLink} target="_blank" rel="noopener noreferrer">Live demo →</a>}
+              {p.githubLink && <a href={p.githubLink} target="_blank" rel="noopener noreferrer">Code →</a>}
+            </div>
+          </article>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
+function Contact() {
+  return (
+    <section id="contact" className="contact">
+      <div className="container contact-inner">
+        <div>
+          <h2>Let's talk.</h2>
+          <p>
+            I'm looking for roles where chemistry, materials, and software meet, helping R&amp;D teams
+            get more out of their experimental data. Outside work you'll find me exploring Durham's
+            food scene, at a Bulls game, digging through vinyl, or playing Magic: The Gathering.
+          </p>
+        </div>
+        <div className="contact-actions">
+          <a href={`mailto:${CONTACT.email}`} className="btn btn-light">Email me</a>
+          <a href={CONTACT.resume} className="btn btn-outline-light" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+          <a href={CONTACT.linkedin} className="btn btn-outline-light" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <p className="container footer-note">© {new Date().getFullYear()} Mike Keating</p>
+    </section>
+  );
+}
+
+function App() {
+  return (
+    <>
+      <a href="#work" className="skip-link">Skip to content</a>
+      <Nav />
+      <main>
+        <Hero />
+        <FeaturedWork />
+        <Skills />
+        <Experience />
+        <Projects />
+        <Contact />
+      </main>
+    </>
   );
 }
 
