@@ -290,6 +290,10 @@ h3 { font-size: 18px; letter-spacing: -0.01em; line-height: 1.35; }
 }
 .edu-logo { width: 36px; height: 36px; flex: none; }
 
+.resume-cta { margin-top: 24px; font-weight: 600; }
+.resume-cta a { color: var(--accent); text-decoration: none; }
+.resume-cta a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
 /* Contact */
 .contact { background: var(--dark); color: #fff; padding: 88px 0 32px; }
 .contact-inner {

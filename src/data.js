@@ -1,17 +1,22 @@
-// Site content. Everything here is drawn from the resume; edit in one place.
+// Site content. Resume facts, experience, and education come from resume.json,
+// which is generated from resume.yaml in the resume repo (scripts/resume.py export-site).
+import resume from './resume.json';
+
+const f = resume.facts;
 
 export const CONTACT = {
   email: 'mike.keating4@gmail.com',
   linkedin: 'https://www.linkedin.com/in/mike-keating-32a48a102/',
   github: 'https://github.com/mike-keating-iv',
-  resume: '/resumes/Resume_Keating.pdf'
+  resume: '/resumes/Resume_Keating.pdf',
+  resumePage: '/resume/'
 };
 
 export const STATS = [
-  { value: '2,280+', label: 'lab test results consolidated into one queryable database' },
-  { value: '175', label: 'PDF and Excel source documents parsed and standardized' },
-  { value: '8 · 101', label: 'labs and result types unified under one schema' },
-  { value: '91%', label: 'held-out accuracy classifying 8 polymer subclasses from mechanical data' }
+  { value: f.lab_results, label: 'lab test results consolidated into one queryable database' },
+  { value: f.source_docs, label: 'PDF and Excel source documents parsed and standardized' },
+  { value: `${f.labs} · ${f.result_types}`, label: 'labs and result types unified under one schema' },
+  { value: f.polymer_accuracy, label: `held-out accuracy classifying ${f.polymer_classes} polymer subclasses from mechanical data` }
 ];
 
 export const STRENGTHS = [
@@ -51,44 +56,6 @@ export const STRENGTHS = [
       'Copilot multi-agent workflows and MCP integrations with Fabric and Power BI, plus local-model and RAG experiments for extracting recipe data from operator sheets.',
     tools: ['GitHub Copilot', 'Claude', 'MCP', 'Microsoft Fabric', 'Local models & RAG']
   }
-];
-
-export const EXPERIENCE = [
-  {
-    role: 'Product Developer, Lab Digitization & Traceability',
-    org: 'Reju',
-    dates: 'Feb 2026 – Present',
-    bullets: [
-      'Architected a Python/SQLite lab data platform that consolidated 2,280+ test results across 8 labs and 101 result types from 175 source documents.',
-      'Built a LIMS-style interface for extracting, parsing, and standardizing PDF and Excel data, with Pint-based unit handling.',
-      'Followed feedstock through depolymerization, repolymerization, and yarn production by combining MES exports with lab and production data; reconciled mass balances with Plotly Sankey views.',
-      'Built Power BI ingestion and traceability workflows now used by multiple teams and shared with brand partners.'
-    ]
-  },
-  {
-    role: 'Engineer II, Digital Engineering, Simulation & Testing',
-    org: 'Becton Dickinson',
-    dates: 'Apr 2024 – Jan 2026',
-    bullets: [
-      'Led the redesign and deployment of a materials data management solution in Ansys Granta MI, modernizing schemas and implementing SQL Server within IT governance requirements.',
-      'Automated test-data ingestion, material-property assignment, and stress-strain plotting in Python and MATLAB.',
-      'Applied ANOVA and regression to design-of-experiments and materials-testing data in Minitab.'
-    ]
-  },
-  {
-    role: 'Research Specialist, Process Development',
-    org: 'The Nonwovens Institute',
-    dates: 'Aug 2022 – Apr 2024',
-    bullets: [
-      'Managed a pilot-scale lab for elastomeric filament spinning, extrusion, winding, and Instron testing.',
-      'Built a semi-automated ETL workflow in R and Google Apps Script for lab data ingestion, QC monitoring, and charting.'
-    ]
-  }
-];
-
-export const EDUCATION = [
-  { degree: 'Master of Industrial Engineering', school: 'NC State University', year: '2025' },
-  { degree: 'B.S. Polymer & Color Chemistry (ACS certified)', school: 'NC State University', year: '2022' }
 ];
 
 export const PROJECTS = [
