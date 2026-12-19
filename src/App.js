@@ -1,6 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import TraceabilitySankey from './components/TraceabilitySankey';
-import { CONTACT, STATS, STRENGTHS, EXPERIENCE, EDUCATION, PROJECTS } from './data';
+import ResumePage from './components/ResumePage';
+import resume from './resume.json';
+import richText from './richText';
+import { CONTACT, STATS, STRENGTHS, PROJECTS } from './data';
 import './App.css';
 
 const NAV = [
@@ -29,7 +32,7 @@ function Nav() {
             <a key={n.id} href={`#${n.id}`} className="nav-link">{n.label}</a>
           ))}
         </nav>
-        <a href={CONTACT.resume} className="btn btn-small" target="_blank" rel="noopener noreferrer">Resume</a>
+        <a href={CONTACT.resumePage} className="btn btn-small">Resume</a>
       </div>
     </header>
   );
@@ -49,7 +52,7 @@ function Hero() {
           </p>
           <div className="hero-actions">
             <a href="#work" className="btn">See my work</a>
-            <a href={CONTACT.resume} className="btn btn-ghost" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+            <a href={CONTACT.resumePage} className="btn btn-ghost">Interactive resume</a>
           </div>
           <ul className="hero-links">
             <li><a href={`mailto:${CONTACT.email}`}>Email</a></li>
@@ -140,16 +143,16 @@ function Experience() {
   return (
     <Section id="experience" kicker="Experience" title="From the pilot plant to the database">
       <ol className="timeline">
-        {EXPERIENCE.map((e) => (
-          <li key={e.role} className="timeline-item">
+        {resume.experience.map((e) => (
+          <li key={e.id} className="timeline-item">
             <div className="timeline-meta">
               <span className="timeline-dates">{e.dates}</span>
-              <span className="timeline-org">{e.org}</span>
+              <span className="timeline-org">{e.company}</span>
             </div>
             <div>
-              <h3>{e.role}</h3>
+              <h3>{e.title}</h3>
               <ul className="bullets">
-                {e.bullets.map((b) => <li key={b}>{b}</li>)}
+                {e.bullets.slice(0, 3).map((b) => <li key={b.id}>{richText(b.text)}</li>)}
               </ul>
             </div>
           </li>
@@ -158,13 +161,16 @@ function Experience() {
       <div className="education">
         <img src="/icons/ncsu-logo.svg" alt="" className="edu-logo" />
         <div>
-          {EDUCATION.map((ed) => (
-            <p key={ed.degree}>
-              <strong>{ed.degree}</strong>, {ed.school} <span className="muted">· {ed.year}</span>
+          {resume.education.map((ed) => (
+            <p key={ed.id}>
+              <strong>{ed.degree}</strong>, {ed.school} <span className="muted">· {ed.end}</span>
             </p>
           ))}
         </div>
       </div>
+      <p className="resume-cta">
+        <a href={CONTACT.resumePage}>Explore the full resume by focus area or skill →</a>
+      </p>
     </Section>
   );
 }
@@ -208,7 +214,7 @@ function Contact() {
         </div>
         <div className="contact-actions">
           <a href={`mailto:${CONTACT.email}`} className="btn btn-light">Email me</a>
-          <a href={CONTACT.resume} className="btn btn-outline-light" target="_blank" rel="noopener noreferrer">Resume (PDF)</a>
+          <a href={CONTACT.resumePage} className="btn btn-outline-light">Resume</a>
           <a href={CONTACT.linkedin} className="btn btn-outline-light" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         </div>
       </div>
@@ -218,6 +224,7 @@ function Contact() {
 }
 
 function App() {
+  if (window.location.pathname.replace(/\/+$/, '') === '/resume') return <ResumePage />;
   return (
     <>
       <a href="#work" className="skip-link">Skip to content</a>

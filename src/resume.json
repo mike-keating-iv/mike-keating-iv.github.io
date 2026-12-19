@@ -1,0 +1,501 @@
+{
+  "facts": {
+    "lab_results": "2,280+",
+    "labs": "8",
+    "result_types": "101",
+    "source_docs": "175",
+    "polymer_accuracy": "91%",
+    "polymer_classes": "eight"
+  },
+  "profile": {
+    "name": "Mike Keating",
+    "location": "Durham, NC",
+    "email": "mike.keating4@gmail.com",
+    "linkedin": "https://www.linkedin.com/in/mike-keating-32a48a102/",
+    "github": "https://github.com/mike-keating-iv",
+    "website": "https://mike-keating-iv.github.io",
+    "theme_color": "MidnightBlue"
+  },
+  "focuses": [
+    {
+      "id": "lab-data",
+      "label": "Lab data & integrations",
+      "blurb": "Getting results out of instruments, PDFs, and spreadsheets into structured, traceable systems."
+    },
+    {
+      "id": "materials",
+      "label": "Materials & R&D",
+      "blurb": "Polymer chemistry, pilot-scale processing, and mechanical testing."
+    },
+    {
+      "id": "software",
+      "label": "Software engineering",
+      "blurb": "Python applications, databases, APIs, and tooling."
+    },
+    {
+      "id": "ml",
+      "label": "Statistics & ML",
+      "blurb": "Design of experiments, regression, and supervised learning on engineering data."
+    },
+    {
+      "id": "ai",
+      "label": "AI-assisted workflows",
+      "blurb": "Agentic development, MCP integrations, and document extraction with models."
+    },
+    {
+      "id": "manufacturing",
+      "label": "Manufacturing & process",
+      "blurb": "Process development, traceability, and production data."
+    }
+  ],
+  "summaries": {
+    "default": "Industrial engineer applying data science and systems thinking to improve materials, manufacturing, and product performance.",
+    "lab-data": "Scientifically-minded software and data engineer combining Python ETL pipelines, SQL/LIMS integrations, and REST APIs with an ACS-certified chemistry background to connect laboratory instruments and R&D workflows.",
+    "site": "Polymer chemist and industrial engineer who writes software. I build Python data systems that pull results out of PDFs, spreadsheets, and instrument exports, standardize them, and make them traceable from raw material to finished product."
+  },
+  "skill_groups": [
+    {
+      "id": "programming",
+      "name": "Programming",
+      "items": [
+        "Python",
+        "MATLAB",
+        "R",
+        "SQL",
+        "Git"
+      ]
+    },
+    {
+      "id": "ml-stats",
+      "name": "Machine Learning & Stats",
+      "items": [
+        "scikit-learn",
+        "PyTorch",
+        "pandas",
+        "NumPy",
+        "JMP",
+        "Regression",
+        "ANOVA",
+        "DOE",
+        "Model Evaluation"
+      ]
+    },
+    {
+      "id": "digital-tools",
+      "name": "Digital Quality & Process Tools",
+      "items": [
+        "Power BI",
+        "SharePoint",
+        "Power Automate",
+        "SQLite",
+        "Power Platform",
+        "AVEVA PI Vision (dashboard user)",
+        "MCP",
+        "Agentic AI Tooling"
+      ]
+    },
+    {
+      "id": "py-pipelines",
+      "name": "Python & Data Pipelines",
+      "items": [
+        "Python",
+        "pandas",
+        "NumPy",
+        "Pint",
+        "Excel/CSV/PDF Parsing",
+        "Plotly",
+        "R",
+        "MATLAB",
+        "Google Apps Script"
+      ]
+    },
+    {
+      "id": "apis-db",
+      "name": "APIs, Databases & Tooling",
+      "items": [
+        "SQL (SQL Server",
+        "PostgreSQL",
+        "SQLite)",
+        "FastAPI",
+        "REST/OpenAPI",
+        "Docker",
+        "Git",
+        "pytest",
+        "Power Automate/BI"
+      ]
+    },
+    {
+      "id": "sci-systems",
+      "name": "Scientific & R&D Systems",
+      "items": [
+        "Ansys Granta MI",
+        "LIMS & Schema Mapping",
+        "Instron/Bluehill",
+        "DSC",
+        "UV-Vis/Datacolor",
+        "GPC/IC/ICP-MS",
+        "DOE"
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "id": "reju",
+      "title": "Product Developer",
+      "alt_title": {
+        "lab-data": "Product Developer (Laboratory Data Systems & Integrations)"
+      },
+      "company": "Reju",
+      "location": "",
+      "dates": "Feb 2026 – Present",
+      "context": "Circular materials startup developing polyester chemical recycling.",
+      "alt_context": {
+        "lab-data": "Circular materials startup scaling polyester chemical recycling across external analytical labs, partner facilities, and brand customers."
+      },
+      "bullets": [
+        {
+          "id": "reju-lims",
+          "tags": [
+            "lab-data",
+            "software",
+            "ai"
+          ],
+          "skills": [
+            "Python",
+            "SQLite",
+            "Pint",
+            "MCP",
+            "ETL",
+            "LIMS"
+          ],
+          "text": "Architected a centralized laboratory data platform using Python and SQLite to consolidate 2,280+ test results across 8 labs and 101 result types from 175 source documents, including a LIMS-style interface for extracting, parsing, and standardizing PDF and Excel data with Pint-based unit handling; used MCP-based custom agents to accelerate schema design, validation, and ETL development.",
+          "alt": {
+            "lab-data": "Architected a centralized Python and SQLite LIMS platform consolidating 2,280+ scientific test results across 8 external labs and 101 test types from 175 heterogeneous PDF and Excel reports, featuring automated parsing, schema mapping, validation checks, and Pint-based unit standardization."
+          }
+        },
+        {
+          "id": "reju-trace",
+          "tags": [
+            "lab-data",
+            "manufacturing",
+            "materials"
+          ],
+          "skills": [
+            "Plotly",
+            "Python",
+            "MES data",
+            "Power Automate",
+            "SharePoint",
+            "Power BI"
+          ],
+          "text": "Designed a material traceability and mass-balance reconciliation workflow with interactive Sankey visualizations in Plotly to trace recycled PET lineage from polymerization through yarn production, validate process yield, and connect laboratory results to production outcomes.",
+          "alt": {
+            "lab-data": "Built an automated data reconciliation and traceability pipeline (Plotly Sankey) joining pilot-plant MES exports, lab characterization outputs, and production batches; developed Power Automate email-routing and SharePoint/Power BI workflows to ingest incoming lab records cleanly."
+          }
+        },
+        {
+          "id": "reju-powerbi",
+          "tags": [
+            "manufacturing",
+            "software"
+          ],
+          "skills": [
+            "Power BI",
+            "SharePoint",
+            "Power Automate"
+          ],
+          "text": "Built a Power BI and SharePoint-based tracking workflow for material lots, campaigns, and document storage, and used Power Automate to route incoming email records into structured inboxes for improved traceability, version control, and operational visibility.",
+          "alt": {}
+        },
+        {
+          "id": "reju-partners",
+          "tags": [
+            "materials",
+            "manufacturing",
+            "lab-data"
+          ],
+          "skills": [
+            "AVEVA PI Vision",
+            "DSC",
+            "GPC",
+            "IC",
+            "ICP-MS",
+            "Instron"
+          ],
+          "text": "Partnered across lab testing, process development, and product applications spanning fibers, textiles, and apparel; used existing AVEVA PI Vision dashboards and historian data to compare production trends with laboratory observations.",
+          "alt": {
+            "lab-data": "Partnered directly with external analytical labs, technical stakeholders, and partner manufacturing teams to standardize data schemas, troubleshoot reporting discrepancies, and connect analytical results (DSC, GPC, IC, ICP-MS, Instron) to R&D and production decisions."
+          }
+        }
+      ]
+    },
+    {
+      "id": "bd",
+      "title": "Engineer II – Digital Engineering, Simulation & Testing",
+      "company": "Becton Dickinson and Company",
+      "location": "Durham, NC",
+      "dates": "Apr 2024 – Jan 2026",
+      "context": "Digital Engineering consulting group supporting medical-device business units.",
+      "alt_context": {
+        "lab-data": "Internal Digital Engineering consulting group delivering materials data platforms, lab automation, and analytics across medical-device R&D business units."
+      },
+      "bullets": [
+        {
+          "id": "bd-doe",
+          "tags": [
+            "ml",
+            "materials"
+          ],
+          "skills": [
+            "Minitab",
+            "ANOVA",
+            "Regression",
+            "DOE"
+          ],
+          "text": "Applied statistical methods, including ANOVA and regression in Minitab, to analyze design-of-experiments (DOE) and materials-testing data, quantify variation across conditions, and support engineering decision-making.",
+          "alt": {}
+        },
+        {
+          "id": "bd-granta",
+          "tags": [
+            "lab-data",
+            "software",
+            "materials"
+          ],
+          "skills": [
+            "Ansys Granta MI",
+            "SQL Server",
+            "Schema design"
+          ],
+          "text": "Led the redesign and deployment of a materials data management solution in Ansys Granta MI, including schema modernization, SQL Server implementation, and integration with IT governance and compliance requirements.",
+          "alt": {
+            "lab-data": "Led the end-to-end redesign and deployment of an Ansys Granta MI materials data management platform, modernizing relational schemas, implementing SQL Server integration, and partnering with IT and R&D teams on governance, documentation, and adoption."
+          }
+        },
+        {
+          "id": "bd-ingest",
+          "tags": [
+            "lab-data",
+            "software",
+            "materials"
+          ],
+          "skills": [
+            "Python",
+            "MATLAB",
+            "Instron",
+            "ETL"
+          ],
+          "text": "Developed a Python and MATLAB automation workflow for test-data ingestion, material-property assignment, and generation of clean stress-strain plots using trimming algorithms tailored to material class and test mode.",
+          "alt": {
+            "lab-data": "Developed reusable Python and MATLAB automation pipelines to ingest raw Instron mechanical-test files, assign material properties, and generate clean stress-strain curves via custom trimming algorithms tailored to material class and test mode."
+          }
+        },
+        {
+          "id": "bd-viz",
+          "tags": [
+            "software",
+            "materials"
+          ],
+          "skills": [
+            "Python",
+            "Visualization"
+          ],
+          "text": "Supported multiphysics simulation efforts and built a visualization tool that synchronized compressive-stress data with test video to enable real-time analysis of lattice buckling in 3D-printed materials.",
+          "alt": {
+            "lab-data": "Built a custom visualization tool synchronizing compressive-stress instrument outputs with test video for 3D-printed lattice analysis; operated and troubleshot Instron test systems (signal noise, extensometer errors, toe-region artifacts) and supported R&D teams with DOE/ANOVA analysis."
+          }
+        },
+        {
+          "id": "bd-fixtures",
+          "tags": [
+            "materials"
+          ],
+          "skills": [
+            "SolidWorks",
+            "3D printing",
+            "Instron",
+            "ASTM"
+          ],
+          "text": "Designed and 3D-printed custom Instron test fixtures in SolidWorks, and worked with the injection molding lab and polymer suppliers to set molding conditions for ASTM D638 test specimens.",
+          "alt": {}
+        }
+      ]
+    },
+    {
+      "id": "nwi",
+      "title": "Research Specialist – Process Development",
+      "company": "The Nonwovens Institute",
+      "location": "Raleigh, NC",
+      "dates": "Aug 2022 – Apr 2024",
+      "context": "NC State consortium advancing engineered-fabric research and pilot processing.",
+      "alt_context": {
+        "lab-data": "NC State industry-academic R&D consortium delivering pilot-scale fiber development for enterprise partners (including Under Armour)."
+      },
+      "bullets": [
+        {
+          "id": "nwi-pilot",
+          "tags": [
+            "materials",
+            "manufacturing"
+          ],
+          "skills": [
+            "Extrusion",
+            "Fiber spinning",
+            "Instron",
+            "SOPs"
+          ],
+          "text": "Managed a pilot-scale lab for elastomeric filament spinning, extrusion, winding, and Instron testing; authored SOPs and trained new operators to improve process characterization and repeatability.",
+          "alt": {}
+        },
+        {
+          "id": "nwi-etl",
+          "tags": [
+            "lab-data",
+            "software"
+          ],
+          "skills": [
+            "R",
+            "Google Apps Script",
+            "ETL",
+            "SPC"
+          ],
+          "text": "Developed a semi-automated ETL workflow in R and Google Apps Script to streamline laboratory data ingestion, quality-control monitoring, and chart generation.",
+          "alt": {
+            "lab-data": "Built a semi-automated R and Google Apps Script ETL and statistical QC-charting pipeline ingesting lab test files into structured spreadsheets, isolating elongation-at-break drift to an upstream polymer batch change; managed pilot extrusion and Instron testing, authored SOPs, and trained operators."
+          }
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": "polymer-ml",
+      "name": "Polymer Classification using Machine Learning",
+      "kind": "Graduate ML Project",
+      "link": {
+        "label": "Colab Notebook",
+        "url": "https://colab.research.google.com/github/mike-keating-iv/ml-polymer-classification/blob/main/polymers_classifier.ipynb"
+      },
+      "repo": "https://github.com/mike-keating-iv/ml-polymer-classification",
+      "stack": "Python, scikit-learn, XGBoost, pandas, matplotlib",
+      "bullets": [
+        {
+          "id": "polymer-pipeline",
+          "tags": [
+            "ml",
+            "materials"
+          ],
+          "skills": [
+            "Python",
+            "scikit-learn",
+            "XGBoost"
+          ],
+          "text": "Built a supervised ML pipeline to classify eight polymer subclasses from mechanical and physical property data, comparing k-nearest neighbors, logistic regression, random forest, and XGBoost.",
+          "alt": {}
+        },
+        {
+          "id": "polymer-result",
+          "tags": [
+            "ml"
+          ],
+          "skills": [
+            "Cross-validation",
+            "Model Evaluation"
+          ],
+          "text": "Removed duplicate and feature-identical records so no grade could appear in both training and test sets; with cross-validated tuning, XGBoost reached 91% accuracy on a held-out test set.",
+          "alt": {}
+        },
+        {
+          "id": "polymer-viz",
+          "tags": [
+            "ml",
+            "materials"
+          ],
+          "skills": [
+            "matplotlib"
+          ],
+          "text": "Visualized model performance with confusion matrices and Ashby plots.",
+          "alt": {}
+        }
+      ]
+    },
+    {
+      "id": "lab-utils",
+      "name": "Lab Instrument Ingestion & Scientific Data Utilities",
+      "kind": "Open-Source Portfolio",
+      "link": {
+        "label": "github.com/mike-keating-iv",
+        "url": "https://github.com/mike-keating-iv"
+      },
+      "stack": "Python, pandas, Excel/CSV, Google Sheets, R Shiny, REST APIs",
+      "bullets": [
+        {
+          "id": "lab-utils-summary",
+          "tags": [
+            "lab-data",
+            "software"
+          ],
+          "skills": [
+            "Python",
+            "pandas",
+            "openpyxl",
+            "R Shiny",
+            "REST APIs"
+          ],
+          "text": "Built reusable lab utilities in Python and R, including `bluehill-google-sheets-input` (Instron Bluehill-to-Google-Sheets ingestion), `stress-strain-plotting` (automated mechanical-test parsing and plotting), and `recreation-finder` (R Shiny app consuming the federal RIDB REST API).",
+          "alt": {}
+        }
+      ]
+    },
+    {
+      "id": "rsl-compass",
+      "name": "RSL Compass – Chemical Compliance Web Application (In Progress)",
+      "kind": "Personal Project",
+      "link": {
+        "label": "GitHub Repo",
+        "url": "https://github.com/mike-keating-iv/rsl-compass"
+      },
+      "repo": "https://github.com/mike-keating-iv/rsl-compass",
+      "stack": "Python, FastAPI, REST/OpenAPI, PostgreSQL, Docker, TypeScript",
+      "bullets": [
+        {
+          "id": "rsl-scaffold",
+          "tags": [
+            "software",
+            "lab-data",
+            "ai"
+          ],
+          "skills": [
+            "FastAPI",
+            "PostgreSQL",
+            "Docker",
+            "pytest",
+            "mypy",
+            "Next.js"
+          ],
+          "text": "Scaffolding a compliance platform to validate lab test reports against restricted substance lists using a FastAPI REST API, Dockerized PostgreSQL database, and Next.js/TypeScript UI, with GitHub Actions CI enforcing `pytest`, strict `mypy`, `Ruff`, and OpenAPI contract checks.",
+          "alt": {}
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": "mie",
+      "degree": "Master of Industrial Engineering",
+      "school": "North Carolina State University",
+      "location": "Raleigh, NC",
+      "dates": "Aug 2022 – Dec 2025",
+      "end": "Dec 2025",
+      "coursework": "ML for Engineering Analytics, Statistical Models for Systems Analytics, Simulation Modeling, Design and Control of Production Systems"
+    },
+    {
+      "id": "bs",
+      "degree": "Bachelor of Science – Polymer and Color Chemistry (ACS Certified)",
+      "school": "North Carolina State University",
+      "location": "Raleigh, NC",
+      "dates": "Jan 2020 – Dec 2022",
+      "end": "Dec 2022"
+    }
+  ]
+}
