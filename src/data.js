@@ -11,7 +11,7 @@ export const STATS = [
   { value: '2,280+', label: 'lab test results consolidated into one queryable database' },
   { value: '175', label: 'PDF and Excel source documents parsed and standardized' },
   { value: '8 · 101', label: 'labs and result types unified under one schema' },
-  { value: '97%', label: 'accuracy classifying polymers from mechanical-test data' }
+  { value: '91%', label: 'held-out accuracy classifying 8 polymer subclasses from mechanical data' }
 ];
 
 export const STRENGTHS = [
@@ -93,19 +93,34 @@ export const EDUCATION = [
 
 export const PROJECTS = [
   {
+    title: 'RSL Compass',
+    status: 'In progress',
+    description:
+      'Checks whether polymers and fabrics pass the AFIRM, bluesign, and ZDHC restricted substance lists using lab test results. Limits are stored raw and normalized to mg/kg with Pint; a deterministic, unit-tested rules engine decides pass, fail, or "can\'t prove" when a lab\'s detection limit sits above the RSL limit. AI parses PDFs into proposals that a person approves before anything reaches the database.',
+    githubLink: 'https://github.com/mike-keating-iv/rsl-compass',
+    tech: ['Python', 'FastAPI', 'PostgreSQL', 'Pint', 'LangGraph', 'Next.js', 'TypeScript']
+  },
+  {
+    title: 'Polymer Classification',
+    description:
+      'Classifies eight polymer subclasses from mechanical and physical property data. Deduplicates overlapping records so no grade lands in both train and test sets; XGBoost reaches 91% accuracy on a held-out test set, ahead of random forest, k-NN, and logistic regression.',
+    liveLink: 'https://colab.research.google.com/github/mike-keating-iv/ml-polymer-classification/blob/main/polymers_classifier.ipynb',
+    githubLink: 'https://github.com/mike-keating-iv/ml-polymer-classification',
+    tech: ['Python', 'scikit-learn', 'XGBoost', 'Cross-validation']
+  },
+  {
+    title: 'Instron Stress-Strain Overlay',
+    description:
+      'Desktop tool that reads raw Instron Bluehill CSV exports, converts force to tenacity (gf/den) and displacement to strain from denier and gauge length, and overlays every specimen on one chart in an Excel workbook that lab staff can format themselves.',
+    githubLink: 'https://github.com/mike-keating-iv/stress-strain-plotting',
+    tech: ['Python', 'pandas', 'Tkinter', 'openpyxl']
+  },
+  {
     title: 'Recreation Finder',
     description: 'R Shiny web app for finding public recreation areas and activities across the United States.',
     liveLink: 'https://mike-keating-iv.shinyapps.io/RecreationFinder/',
     githubLink: 'https://github.com/mike-keating-iv/recreation-finder',
     tech: ['R', 'Shiny', 'Leaflet', 'REST APIs']
-  },
-  {
-    title: 'Polymer Classification',
-    description:
-      'Supervised ML pipeline that classifies polymer types from mechanical-test data, comparing k-NN, logistic regression, and XGBoost. 97% accuracy across eight subclasses.',
-    liveLink: 'https://colab.research.google.com/github/mike-keating-iv/ml-polymer-classification/blob/main/polymers_classifier.ipynb',
-    githubLink: 'https://github.com/mike-keating-iv/ml-polymer-classification',
-    tech: ['Python', 'scikit-learn', 'XGBoost', 'Cross-validation']
   },
   {
     title: 'Diabetes Prediction API',
